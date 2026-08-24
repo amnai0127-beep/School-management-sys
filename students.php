@@ -1,0 +1,8 @@
+<?php require 'config.php'; if(!isset($_SESSION['admin'])){header('Location:index.php');exit;}
+if(isset($_POST['add'])){ $s=$conn->prepare("INSERT INTO students(name,father_name,class_name,phone,address) VALUES(?,?,?,?,?)");$s->bind_param("sssss",$_POST['name'],$_POST['father_name'],$_POST['class_name'],$_POST['phone'],$_POST['address']);$s->execute(); }
+if(isset($_GET['delete'])){$id=(int)$_GET['delete'];$conn->query("DELETE FROM students WHERE id=$id");}
+$r=$conn->query("SELECT * FROM students ORDER BY id DESC"); ?>
+<!doctype html><html><head><title>Students</title><link rel="stylesheet" href="style.css"></head><body>
+<nav><b>School Management</b><a href="dashboard.php">Dashboard</a><a href="students.php">Students</a><a href="teachers.php">Teachers</a><a href="fees.php">Fees</a><a href="marks.php">Marks</a><a href="attendance.php">Attendance</a><a href="logout.php">Logout</a></nav><main>
+<h1>Student Management</h1><div class="card"><form method="post" class="formgrid"><input name="name" placeholder="Student Name" required><input name="father_name" placeholder="Father Name"><input name="class_name" placeholder="Class"><input name="phone" placeholder="Phone"><input name="address" placeholder="Address"><button name="add">Add Student</button></form></div>
+<div class="card"><table><tr><th>ID</th><th>Name</th><th>Father</th><th>Class</th><th>Phone</th><th>Action</th></tr><?php while($x=$r->fetch_assoc()): ?><tr><td><?=$x['id']?></td><td><?=htmlspecialchars($x['name'])?></td><td><?=htmlspecialchars($x['father_name'])?></td><td><?=htmlspecialchars($x['class_name'])?></td><td><?=htmlspecialchars($x['phone'])?></td><td><a class="danger" href="?delete=<?=$x['id']?>">Delete</a></td></tr><?php endwhile; ?></table></div></main></body></html>
